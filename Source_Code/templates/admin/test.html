@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ test.title }} <small class="text-muted">{{ test.category }}</small></h3>
+<div class="card p-3 mb-4"><ol class="mb-0">{% for q in test.questions %}
+ <li class="mb-2">{{ q.text }} <span class="badge bg-success">{{ q.correct }}</span><br><small class="text-muted">A) {{ q.option_a }} &middot; B) {{ q.option_b }} &middot; C) {{ q.option_c }} &middot; D) {{ q.option_d }}</small></li>
+{% else %}<li class="text-muted list-unstyled">No questions yet.</li>{% endfor %}</ol></div>
+<div class="card p-3"><h5>Add question</h5><form method="post" class="row g-2">
+ <div class="col-12"><textarea class="form-control" name="text" placeholder="Question" required></textarea></div>
+ <div class="col-md-3"><input class="form-control" name="a" placeholder="Option A" required></div>
+ <div class="col-md-3"><input class="form-control" name="b" placeholder="Option B" required></div>
+ <div class="col-md-3"><input class="form-control" name="c" placeholder="Option C" required></div>
+ <div class="col-md-3"><input class="form-control" name="d" placeholder="Option D" required></div>
+ <div class="col-md-3"><select class="form-select" name="correct"><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+ <div class="col-md-3"><input class="form-control" type="number" name="marks" value="1" min="1"></div>
+ <div class="col-md-2"><button class="btn btn-primary w-100">Add</button></div></form></div>
+{% endblock %}

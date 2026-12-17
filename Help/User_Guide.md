@@ -4,7 +4,7 @@
 
 1. Install Python 3 on the computer if it is not already installed.
 2. Download the project from this GitHub repository and extract the folder.
-3. Double-click `setup_and_run.bat`. It performs the set-up and starts the application.
+3. Open the `Program` folder and double-click `run_windows.bat` (on Linux/Mac run `./run.sh`). It performs the set-up and starts the application.
 4. Open a web browser and go to http://127.0.0.1:5000. The home page appears.
 
 ## Using the portal

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero text-center mb-4">
+  <h1 class="display-5 fw-bold">Smart Student Academics &amp; Placement</h1>
+  <p class="lead">One portal to predict attendance eligibility, track marks and prepare for placements.</p>
+  <a class="btn btn-light btn-lg me-2" href="{{ url_for('login') }}">Student login</a>
+  <a class="btn btn-outline-light btn-lg" href="{{ url_for('register') }}">Create account</a>
+  <div class="mt-3">
+    <a class="text-white-50 me-3" href="{{ url_for('teacher_login') }}">Teacher login</a>
+    <a class="text-white-50" href="{{ url_for('admin_login') }}">Admin? Use the administrator login</a>
+  </div>
+</div>
+<div class="row g-3 text-center">
+  {% for t, d in [("Attendance prediction","Eligibility, safe leaves and classes needed per subject."),
+                  ("Academic tracking","Marks, grades and subject-wise trends."),
+                  ("Placement prep","Timed aptitude, technical and coding mock tests."),
+                  ("Early alerts","Low-attendance warnings on your dashboard.")] %}
+  <div class="col-md-3"><div class="card h-100 p-3"><h5>{{ t }}</h5><p class="text-muted mb-0">{{ d }}</p></div></div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Placement resources</h3>
+<div class="list-group">{% for r in items %}
+ <a class="list-group-item list-group-item-action d-flex justify-content-between" href="{{ r.url }}" target="_blank" rel="noopener">{{ r.title }}<span class="badge bg-info text-dark">{{ r.category }}</span></a>
+{% else %}<p class="text-muted">No resources yet.</p>{% endfor %}</div>
+{% endblock %}

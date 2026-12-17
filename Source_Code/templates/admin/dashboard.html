@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Admin overview</h3>
+<div class="row g-3 mb-4 text-center">
+ <div class="col-md-4"><div class="card stat p-3"><div class="big">{{ n_students }}</div>Students</div></div>
+ <div class="col-md-4"><div class="card stat p-3"><div class="big">{{ n_subjects }}</div>Subjects</div></div>
+ <div class="col-md-4"><div class="card stat p-3"><div class="big">{{ n_tests }}</div>Tests</div></div></div>
+<div class="card p-3"><h5>Students below {{ minimum }}% attendance</h5>
+<table class="table mb-0"><thead><tr><th>ID</th><th>Name</th><th>Subject</th><th>%</th></tr></thead><tbody>
+{% for l in low %}<tr><td>{{ l.roll }}</td><td>{{ l.name }}</td><td>{{ l.subject }}</td><td class="text-danger fw-bold">{{ l.pct }}%</td></tr>
+{% else %}<tr><td colspan="4" class="text-muted">Nobody is below the limit.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

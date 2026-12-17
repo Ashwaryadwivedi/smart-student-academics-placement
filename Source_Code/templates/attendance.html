@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Attendance &amp; eligibility</h3>
+{% for a in s.alerts %}<div class="alert alert-danger">{{ a }}</div>{% endfor %}
+<div class="card p-3 mb-4"><table class="table align-middle mb-0">
+ <thead><tr><th>Subject</th><th>Att / Total</th><th>%</th><th>Status</th><th>Safe leaves / Needed</th></tr></thead><tbody>
+ {% for r in s.rows %}<tr><td>{{ r.subject }}</td><td>{{ r.attended }} / {{ r.total }}</td><td>{{ r.pct }}</td>
+  <td><span class="badge bg-{{ 'success' if r.eligible else 'danger' }}">{{ 'Eligible' if r.eligible else 'Shortage' }}</span></td>
+  <td>{% if r.eligible %}{{ r.safe_leaves }} leaves{% else %}Attend {{ r.needed }}{% endif %}</td></tr>
+ {% else %}<tr><td colspan="5" class="text-muted">No records yet.</td></tr>{% endfor %}</tbody></table>
+ <div class="mt-3 fw-bold">Overall attendance ({{ s.att }} of {{ s.tot }} classes): {{ s.overall }}% &middot; minimum {{ s.minimum }}%</div></div>
+<div class="card p-3"><h5>Add / update attendance</h5>
+<form method="post" class="row g-2">
+ <div class="col-md-4"><select name="subject_id" class="form-select" required>{% for sub in subjects %}<option value="{{ sub.id }}">{{ sub.subject_name }}</option>{% endfor %}</select></div>
+ <div class="col-md-3"><input class="form-control" type="number" min="0" name="attended" placeholder="Attended" required></div>
+ <div class="col-md-3"><input class="form-control" type="number" min="1" name="total" placeholder="Total classes" required></div>
+ <div class="col-md-2"><button class="btn btn-primary w-100">Save</button></div></form></div>
+{% endblock %}

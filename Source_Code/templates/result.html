@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4 text-center mx-auto" style="max-width:560px">
+ <h4>{{ r.test.title }}</h4>
+ <div class="display-4 fw-bold text-primary">{{ r.percentage }}%</div>
+ <p>Score {{ r.score }} / {{ r.total }} &middot; Level: <span class="badge bg-{{ 'success' if r.performance_level=='Good' else 'warning' if r.performance_level=='Average' else 'danger' }}">{{ r.performance_level }}</span></p>
+ <p>Placement readiness is now <strong>{{ s.ready }}</strong> ({{ s.status }}). Suggested next practice: <strong>{{ s.weakest }}</strong>.</p>
+ <a class="btn btn-primary" href="{{ url_for('practice') }}">More tests</a> <a class="btn btn-outline-primary" href="{{ url_for('report') }}">View report</a>
+</div>
+{% endblock %}

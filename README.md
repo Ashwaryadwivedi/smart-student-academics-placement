@@ -24,8 +24,37 @@ administrator, teacher and student.
 |---|---|
 | `Documentation/` | Project report (Word) |
 | `Presentation/` | Project presentation |
+| `Source_Code/` | Flask application: routes, models, formulas, templates, static files, tests |
+| `Program/` | Scripts that set up and start the portal (Windows and Linux/Mac) |
+| `Support/` | `schema.sql` (MySQL table definitions) |
 | `Help/` | How to run and use the portal |
 
 ## Run
 
-See [Help/User_Guide.md](Help/User_Guide.md). The portal runs locally at http://127.0.0.1:5000.
+Requires Python 3.
+
+```bash
+cd Source_Code
+python -m venv venv
+source venv/bin/activate            # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python seed.py                      # creates tables and demo data
+python app.py                       # open http://127.0.0.1:5000
+```
+
+Or run `Program/run_windows.bat` (Windows) or `Program/run.sh` (Linux/Mac).
+
+SQLite is used by default. To use MySQL, run `Support/schema.sql` and set `DATABASE_URL`
+(see `Source_Code/.env.example`).
+
+Demo logins: student `student@university.edu` / `Student@123`; teacher `teacher@university.edu` / `Teacher@123`
+(`/teacher/login`); admin `admin@university.edu` / `Admin@123` (`/admin/login`). These are demo accounts only.
+
+## Tests
+
+```bash
+cd Source_Code
+python -m pytest -q
+```
+
+More details in [Help/User_Guide.md](Help/User_Guide.md).

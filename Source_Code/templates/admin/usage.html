@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Usage monitor</h3><p class="text-muted">Total test attempts: {{ attempts }}</p>
+<div class="row g-3">
+ <div class="col-md-6"><div class="card p-3"><h5>Logins per student</h5><table class="table table-sm mb-0"><thead><tr><th>Student</th><th>Logins</th><th>Last login</th></tr></thead><tbody>
+ {% for s in students %}<tr><td>{{ s.name }}</td><td>{{ s.login_count or 0 }}</td><td>{{ s.last_login.strftime('%d %b %H:%M') if s.last_login else '-' }}</td></tr>{% endfor %}</tbody></table></div></div>
+ <div class="col-md-6"><div class="card p-3"><h5>Recent activity</h5><table class="table table-sm mb-0"><tbody>
+ {% for l in logs %}<tr><td>{{ l.user.name if l.user else '-' }}</td><td>{{ l.action }}</td><td class="text-muted">{{ l.timestamp.strftime('%d %b %H:%M') }}</td></tr>{% endfor %}</tbody></table></div></div>
+</div>
+{% endblock %}

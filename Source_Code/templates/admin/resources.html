@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Placement resources</h3>
+<div class="card p-3 mb-4"><table class="table align-middle mb-0"><tbody>{% for r in items %}<tr><td>{{ r.title }}</td><td><span class="badge bg-info text-dark">{{ r.category }}</span></td><td><a href="{{ r.url }}" target="_blank" rel="noopener">link</a></td>
+<td class="text-end"><form method="post" action="{{ url_for('admin_delete_resource', rid=r.id) }}"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>{% endfor %}</tbody></table></div>
+<div class="card p-3"><h5>Add resource</h5><form method="post" class="row g-2">
+ <div class="col-md-4"><input class="form-control" name="title" placeholder="Title" required></div>
+ <div class="col-md-2"><select class="form-select" name="category">{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></div>
+ <div class="col-md-4"><input class="form-control" type="url" name="url" placeholder="https://..." required></div>
+ <div class="col-md-2"><button class="btn btn-primary w-100">Add</button></div></form></div>
+{% endblock %}
